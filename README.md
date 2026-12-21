@@ -46,11 +46,16 @@ Capture is checked with swept-segment closest approach, not end-of-tick position
 | `ambush` | Five 40 m/s low-altitude threats down one lane, faster than the drones |
 | `saturation` | 36 hostiles against 24 drones, mixed speeds, 30% weaving |
 
-Sweep over 16 seeds each for `probe`, `raid`, `surround`, `ambush`: 448/448
-hostiles captured, 0 leaks, 0 benign objects touched. Under `saturation`, every
-drone makes exactly one capture before the shell runs out. That is the
-designed failure mode: the dome degrades by running out of drones, not by
-wasting them.
+Sweep over 16 seeds each for `probe`, `raid`, `surround`, `ambush`, 24 drones:
+448/448 hostiles captured for 448 drones spent, 0 leaks, 0 benign objects
+touched. A drone that misses is freed to re-attack, so no capture cost more
+than one drone.
+
+Under `saturation` (36 hostiles and 4 passers-by), on each of the same 16
+seeds every drone makes exactly one capture before the shell runs out, 9 to 12
+of the remaining hostiles reach the asset, and no passer-by is touched. That
+is the designed failure mode: the dome degrades by running out of drones, not
+by wasting them.
 
 ## Known limits / next steps
 
